@@ -1,0 +1,862 @@
+/**
+ * Meridian Offline Supply-Chain Intelligence Index
+ *
+ * 100% local, zero-network SPDX license catalog + curated OSV.dev advisory index
+ * covering npm, PyPI, and crates.io ecosystems.
+ */
+
+export type OfflineAdvisorySeverity = 'high' | 'medium' | 'low';
+
+export interface OfflineAdvisoryEntry {
+  ecosystem: 'npm' | 'PyPI' | 'crates.io';
+  packageName: string;
+  osvId: string;
+  cve: string | null;
+  severity: OfflineAdvisorySeverity;
+  affectedBelow: string;
+  affectedAtOrAbove?: string;
+  fixed: string;
+  summary: string;
+}
+
+export interface OfflineAdvisoryHit {
+  osvId: string;
+  cve: string | null;
+  severity: OfflineAdvisorySeverity;
+  fixed: string | null;
+  summary: string;
+}
+
+/**
+ * Extended offline SPDX license catalog supplementing KNOWN_ECOSYSTEM_LICENSES
+ * for manifests that omit inline license metadata (Yarn, pnpm, Cargo.lock, requirements.txt).
+ * Explicit licenses declared in a manifest always take precedence over this catalog.
+ */
+export const EXTENDED_OFFLINE_SPDX_CATALOG: Record<string, string> = {
+  // === JavaScript / TypeScript (npm / Yarn / pnpm) ===
+  '@babel/core': 'MIT',
+  '@babel/parser': 'MIT',
+  '@babel/runtime': 'MIT',
+  '@clerk/nextjs': 'MIT',
+  '@elastic/elasticsearch': 'Apache-2.0',
+  '@floating-ui/dom': 'MIT',
+  '@floating-ui/react': 'MIT',
+  '@google-cloud/storage': 'Apache-2.0',
+  '@headlessui/react': 'MIT',
+  '@opentelemetry/api': 'Apache-2.0',
+  '@opentelemetry/sdk-node': 'Apache-2.0',
+  '@radix-ui/react-dialog': 'MIT',
+  '@radix-ui/react-dropdown-menu': 'MIT',
+  '@radix-ui/react-popover': 'MIT',
+  '@radix-ui/react-slot': 'MIT',
+  '@reduxjs/toolkit': 'MIT',
+  '@relate/relate': 'Apache-2.0',
+  '@sentry/browser': 'MIT',
+  '@sentry/node': 'MIT',
+  '@supabase/supabase-js': 'MIT',
+  '@tanstack/react-query': 'MIT',
+  '@tanstack/react-table': 'MIT',
+  '@trpc/client': 'MIT',
+  '@trpc/server': 'MIT',
+  '@aws-sdk/client-s3': 'Apache-2.0',
+  '@azure/storage-blob': 'MIT',
+  acorn: 'MIT',
+  'ag-grid-enterprise': 'Proprietary',
+  ajv: 'MIT',
+  algoliasearch: 'MIT',
+  archiver: 'MIT',
+  argon2: 'MIT',
+  async: 'MIT',
+  autoprefixer: 'MIT',
+  ava: 'MIT',
+  'better-sqlite3': 'MIT',
+  bluebird: 'MIT',
+  'body-parser': 'MIT',
+  braces: 'MIT',
+  browserslist: 'MIT',
+  bullmq: 'MIT',
+  busboy: 'MIT',
+  'caniuse-lite': 'CC-BY-4.0',
+  canvas: 'MIT',
+  chai: 'MIT',
+  cheerio: 'MIT',
+  chokidar: 'MIT',
+  ckeditor5: 'GPL-2.0-or-later',
+  'class-variance-authority': 'Apache-2.0',
+  classnames: 'MIT',
+  clsx: 'MIT',
+  codemirror: 'MIT',
+  compression: 'MIT',
+  'cookie-parser': 'MIT',
+  'cross-env': 'MIT',
+  'crypto-js': 'MIT',
+  cssnano: 'MIT',
+  'csv-parse': 'MIT',
+  cypress: 'MIT',
+  cytoscape: 'MIT',
+  debug: 'MIT',
+  docx: 'MIT',
+  dompurify: 'MPL-2.0 OR Apache-2.0',
+  'drizzle-orm': 'Apache-2.0',
+  ejs: 'Apache-2.0',
+  ethers: 'MIT',
+  exceljs: 'MIT',
+  execa: 'MIT',
+  'fast-glob': 'MIT',
+  'fast-xml-parser': 'MIT',
+  fflate: 'MIT',
+  'file-type': 'MIT',
+  firebase: 'Apache-2.0',
+  'fluent-ffmpeg': 'MIT',
+  'follow-redirects': 'MIT',
+  'form-data': 'MIT',
+  formik: 'Apache-2.0',
+  'fs-extra': 'MIT',
+  glob: 'ISC',
+  got: 'MIT',
+  handlebars: 'MIT',
+  he: 'MIT',
+  highcharts: 'Proprietary',
+  'highlight.js': 'BSD-3-Clause',
+  html2canvas: 'MIT',
+  i18next: 'MIT',
+  'iconv-lite': 'MIT',
+  immer: 'MIT',
+  immutable: 'MIT',
+  ini: 'ISC',
+  inquirer: 'MIT',
+  jimp: 'MIT',
+  jose: 'MIT',
+  jotai: 'MIT',
+  'js-yaml': 'MIT',
+  jsdom: 'MIT',
+  jspdf: 'MIT',
+  jszip: 'MIT OR GPL-3.0-or-later',
+  katex: 'MIT',
+  knex: 'MIT',
+  ky: 'MIT',
+  kysely: 'MIT',
+  leaflet: 'BSD-2-Clause',
+  less: 'Apache-2.0',
+  lightningcss: 'MPL-2.0',
+  'lru-cache': 'ISC',
+  luxon: 'MIT',
+  'magic-string': 'MIT',
+  'maplibre-gl': 'BSD-3-Clause',
+  'markdown-it': 'MIT',
+  marked: 'MIT',
+  mathjax: 'Apache-2.0',
+  mermaid: 'MIT',
+  micromatch: 'MIT',
+  'mime-types': 'MIT',
+  minimatch: 'ISC',
+  minimist: 'MIT',
+  mkdirp: 'MIT',
+  mobx: 'MIT',
+  mocha: 'MIT',
+  moment: 'MIT',
+  'monaco-editor': 'MIT',
+  mongodb: 'Apache-2.0',
+  morgan: 'MIT',
+  ms: 'MIT',
+  msw: 'MIT',
+  multer: 'MIT',
+  nanoid: 'MIT',
+  'next-auth': 'ISC',
+  'node-cron': 'ISC',
+  'node-fetch': 'MIT',
+  'node-forge': 'BSD-3-Clause OR GPL-2.0-only',
+  nodemailer: 'MIT-0',
+  'nth-check': 'BSD-2-Clause',
+  ora: 'MIT',
+  'p-limit': 'MIT',
+  'p-queue': 'MIT',
+  'p-retry': 'MIT',
+  pako: 'MIT',
+  papaparse: 'MIT',
+  passport: 'MIT',
+  'path-to-regexp': 'MIT',
+  'pdfjs-dist': 'Apache-2.0',
+  picocolors: 'ISC',
+  picomatch: 'MIT',
+  pino: 'MIT',
+  postcss: 'MIT',
+  prismjs: 'MIT',
+  protobufjs: 'BSD-3-Clause',
+  qs: 'BSD-3-Clause',
+  'query-string': 'MIT',
+  'react-hook-form': 'MIT',
+  'react-i18next': 'MIT',
+  'react-pdf': 'MIT',
+  'react-router': 'MIT',
+  'react-router-dom': 'MIT',
+  'readable-stream': 'MIT',
+  redux: 'MIT',
+  rehype: 'MIT',
+  remark: 'MIT',
+  rimraf: 'ISC',
+  rollup: 'MIT',
+  'sanitize-html': 'MIT',
+  sass: 'MIT',
+  'send': 'MIT',
+  'serve-static': 'MIT',
+  'shell-quote': 'MIT',
+  shiki: 'MIT',
+  sinon: 'BSD-3-Clause',
+  'source-map': 'BSD-3-Clause',
+  sqlite3: 'BSD-3-Clause',
+  stripe: 'Apache-2.0',
+  superagent: 'MIT',
+  supertest: 'MIT',
+  swr: 'MIT',
+  'tailwind-merge': 'MIT',
+  tar: 'ISC',
+  tinymce: 'GPL-2.0-or-later',
+  'tough-cookie': 'BSD-3-Clause',
+  turbo: 'MIT',
+  typeorm: 'MIT',
+  undici: 'MIT',
+  uuid: 'MIT',
+  validator: 'MIT',
+  valibot: 'MIT',
+  viem: 'MIT',
+  winston: 'MIT',
+  'word-wrap': 'MIT',
+  xlsx: 'Apache-2.0',
+  xml2js: 'MIT',
+  xterm: 'MIT',
+  yaml: 'ISC',
+  yup: 'MIT',
+  zustand: 'MIT',
+
+  // === Python (PyPI / requirements.txt) ===
+  aiofiles: 'Apache-2.0',
+  alembic: 'MIT',
+  anthropic: 'MIT',
+  anyio: 'MIT',
+  asyncpg: 'Apache-2.0',
+  attrs: 'MIT',
+  beautifulsoup4: 'MIT',
+  black: 'MIT',
+  blinker: 'MIT',
+  botocore: 'Apache-2.0',
+  catboost: 'Apache-2.0',
+  charset_normalizer: 'MIT',
+  'charset-normalizer': 'MIT',
+  dask: 'BSD-3-Clause',
+  diffusers: 'Apache-2.0',
+  duckdb: 'MIT',
+  'ffmpeg-python': 'Apache-2.0',
+  geopandas: 'BSD-3-Clause',
+  gradio: 'Apache-2.0',
+  grpcio: 'Apache-2.0',
+  h11: 'MIT',
+  httptools: 'MIT',
+  idna: 'BSD-3-Clause',
+  itsdangerous: 'BSD-3-Clause',
+  langchain: 'MIT',
+  lightgbm: 'MIT',
+  loguru: 'MIT',
+  lxml: 'BSD-3-Clause',
+  markupsafe: 'BSD-3-Clause',
+  marshmallow: 'MIT',
+  matplotlib: 'PSF-2.0',
+  mlflow: 'Apache-2.0',
+  moviepy: 'MIT',
+  msgpack: 'Apache-2.0',
+  networkx: 'BSD-3-Clause',
+  nltk: 'Apache-2.0',
+  openai: 'Apache-2.0',
+  'opencv-python': 'Apache-2.0',
+  optuna: 'MIT',
+  orjson: 'Apache-2.0 OR MIT',
+  packaging: 'Apache-2.0 OR BSD-2-Clause',
+  paramiko: 'LGPL-2.1-only',
+  passlib: 'BSD-3-Clause',
+  pdf2image: 'MIT',
+  pdfplumber: 'MIT',
+  polars: 'MIT',
+  protobuf: 'BSD-3-Clause',
+  psycopg: 'LGPL-3.0-only',
+  pycryptodome: 'BSD-2-Clause',
+  'pydantic-core': 'MIT',
+  pygments: 'BSD-2-Clause',
+  pyjwt: 'MIT',
+  pynacl: 'Apache-2.0',
+  pyopenssl: 'Apache-2.0',
+  pypdf2: 'BSD-3-Clause',
+  pyproj: 'MIT',
+  pytesseract: 'Apache-2.0',
+  pytz: 'MIT',
+  pyyaml: 'MIT',
+  ray: 'Apache-2.0',
+  reportlab: 'BSD-3-Clause',
+  rich: 'MIT',
+  ruff: 'MIT',
+  'scikit-image': 'BSD-3-Clause',
+  seaborn: 'BSD-3-Clause',
+  shapely: 'BSD-3-Clause',
+  six: 'MIT',
+  spacy: 'MIT',
+  starlette: 'BSD-3-Clause',
+  streamlit: 'Apache-2.0',
+  sympy: 'BSD-3-Clause',
+  tenacity: 'Apache-2.0',
+  tiktoken: 'MIT',
+  tornado: 'Apache-2.0',
+  tqdm: 'MPL-2.0 OR MIT',
+  transformers: 'Apache-2.0',
+  typer: 'MIT',
+  'typing-extensions': 'PSF-2.0',
+  ujson: 'BSD-3-Clause',
+  uvloop: 'MIT OR Apache-2.0',
+  websockets: 'BSD-3-Clause',
+  xgboost: 'Apache-2.0',
+
+  // === Rust (crates.io / Cargo.lock) ===
+  'aho-corasick': 'Unlicense OR MIT',
+  base64: 'MIT OR Apache-2.0',
+  bincode: 'MIT',
+  bitflags: 'MIT OR Apache-2.0',
+  blake3: 'CC0-1.0 OR Apache-2.0',
+  cfg_if: 'MIT OR Apache-2.0',
+  'cfg-if': 'MIT OR Apache-2.0',
+  crossbeam: 'MIT OR Apache-2.0',
+  'crossbeam-channel': 'MIT OR Apache-2.0',
+  'crossbeam-deque': 'MIT OR Apache-2.0',
+  'crossbeam-epoch': 'MIT OR Apache-2.0',
+  'crossbeam-utils': 'MIT OR Apache-2.0',
+  dashmap: 'MIT',
+  flate2: 'MIT OR Apache-2.0',
+  'futures-core': 'MIT OR Apache-2.0',
+  'futures-util': 'MIT OR Apache-2.0',
+  getrandom: 'MIT OR Apache-2.0',
+  globset: 'Unlicense OR MIT',
+  h2: 'MIT',
+  hashbrown: 'MIT OR Apache-2.0',
+  hex: 'MIT OR Apache-2.0',
+  http: 'MIT OR Apache-2.0',
+  'http-body': 'MIT',
+  ignore: 'Unlicense OR MIT',
+  indexmap: 'MIT OR Apache-2.0',
+  itertools: 'MIT OR Apache-2.0',
+  itoa: 'MIT OR Apache-2.0',
+  lazy_static: 'MIT OR Apache-2.0',
+  libc: 'MIT OR Apache-2.0',
+  'libsqlite3-sys': 'MIT',
+  lopdf: 'MIT',
+  memchr: 'Unlicense OR MIT',
+  mio: 'MIT',
+  nom: 'MIT',
+  'num-traits': 'MIT OR Apache-2.0',
+  once_cell: 'MIT OR Apache-2.0',
+  parking_lot: 'MIT OR Apache-2.0',
+  pest: 'MIT OR Apache-2.0',
+  'pin-project-lite': 'Apache-2.0 OR MIT',
+  'proc-macro2': 'MIT OR Apache-2.0',
+  prost: 'Apache-2.0',
+  quote: 'MIT OR Apache-2.0',
+  'regex-automata': 'MIT OR Apache-2.0',
+  'regex-syntax': 'MIT OR Apache-2.0',
+  rusqlite: 'MIT',
+  rustls: 'Apache-2.0 OR ISC OR MIT',
+  ryu: 'Apache-2.0 OR BSL-1.0',
+  serde_yaml: 'MIT OR Apache-2.0',
+  sha2: 'MIT OR Apache-2.0',
+  smallvec: 'MIT OR Apache-2.0',
+  socket2: 'MIT OR Apache-2.0',
+  syn: 'MIT OR Apache-2.0',
+  time: 'MIT OR Apache-2.0',
+  toml: 'MIT OR Apache-2.0',
+  tonic: 'MIT',
+  tower: 'MIT',
+  'tracing-subscriber': 'MIT',
+  url: 'MIT OR Apache-2.0',
+  walkdir: 'Unlicense OR MIT',
+  'webpki-roots': 'MPL-2.0',
+  zip: 'MIT',
+  zstd: 'MIT',
+};
+
+/**
+ * Curated offline OSV.dev advisory index (zero network calls).
+ * Each entry tracks a real upstream vulnerability with exact semver bounds.
+ */
+export const OFFLINE_OSV_ADVISORIES: OfflineAdvisoryEntry[] = [
+  // --- npm ---
+  {
+    ecosystem: 'npm',
+    packageName: 'lodash',
+    osvId: 'GHSA-jf85-cpcp-j695',
+    cve: 'CVE-2019-10744',
+    severity: 'high',
+    affectedBelow: '4.17.12',
+    fixed: '4.17.12',
+    summary: 'Prototype pollution in lodash defaultsDeep allows modifying Object.prototype.',
+  },
+  {
+    ecosystem: 'npm',
+    packageName: 'lodash',
+    osvId: 'GHSA-35jh-r3h4-6jhm',
+    cve: 'CVE-2021-23337',
+    severity: 'high',
+    affectedAtOrAbove: '4.17.12',
+    affectedBelow: '4.17.21',
+    fixed: '4.17.21',
+    summary: 'Command injection in lodash template function via crafted variable option.',
+  },
+  {
+    ecosystem: 'npm',
+    packageName: 'axios',
+    osvId: 'GHSA-wf5p-g6vw-rhxx',
+    cve: 'CVE-2023-45857',
+    severity: 'medium',
+    affectedAtOrAbove: '0.8.1',
+    affectedBelow: '1.6.0',
+    fixed: '1.6.0',
+    summary: 'Axios cross-site request forgery header exposure of XSRF-TOKEN to third-party hosts.',
+  },
+  {
+    ecosystem: 'npm',
+    packageName: 'axios',
+    osvId: 'GHSA-jr5f-v2jv-69x6',
+    cve: 'CVE-2025-27152',
+    severity: 'high',
+    affectedAtOrAbove: '1.0.0',
+    affectedBelow: '1.8.2',
+    fixed: '1.8.2',
+    summary: 'SSRF and credential leakage when passing absolute URLs to axios with baseURL configured.',
+  },
+  {
+    ecosystem: 'npm',
+    packageName: 'minimist',
+    osvId: 'GHSA-xvch-5gv4-984h',
+    cve: 'CVE-2021-44906',
+    severity: 'high',
+    affectedBelow: '1.2.6',
+    fixed: '1.2.6',
+    summary: 'Prototype pollution in minimist argument parsing via __proto__ or constructor keys.',
+  },
+  {
+    ecosystem: 'npm',
+    packageName: 'jsonwebtoken',
+    osvId: 'GHSA-27h2-hvpr-p74q',
+    cve: 'CVE-2022-23529',
+    severity: 'high',
+    affectedBelow: '9.0.0',
+    fixed: '9.0.0',
+    summary: 'Insecure secretOrPublicKey handling in jsonwebtoken verify() can lead to remote code execution.',
+  },
+  {
+    ecosystem: 'npm',
+    packageName: 'semver',
+    osvId: 'GHSA-c2qf-rxjj-qqgw',
+    cve: 'CVE-2022-25883',
+    severity: 'medium',
+    affectedAtOrAbove: '7.0.0',
+    affectedBelow: '7.5.2',
+    fixed: '7.5.2',
+    summary: 'Regular expression denial of service (ReDoS) in semver Range parsing.',
+  },
+  {
+    ecosystem: 'npm',
+    packageName: 'express',
+    osvId: 'GHSA-rv95-896h-c2vc',
+    cve: 'CVE-2024-29041',
+    severity: 'medium',
+    affectedBelow: '4.19.2',
+    fixed: '4.19.2',
+    summary: 'Open redirect in Express res.redirect() when untrusted URLs are passed.',
+  },
+  {
+    ecosystem: 'npm',
+    packageName: 'path-to-regexp',
+    osvId: 'GHSA-9wv6-86v2-598j',
+    cve: 'CVE-2024-45296',
+    severity: 'high',
+    affectedAtOrAbove: '0.1.0',
+    affectedBelow: '0.1.10',
+    fixed: '0.1.10',
+    summary: 'Backtracking ReDoS in path-to-regexp causes CPU exhaustion on crafted routes.',
+  },
+  {
+    ecosystem: 'npm',
+    packageName: 'ws',
+    osvId: 'GHSA-3h5v-q93c-6h6q',
+    cve: 'CVE-2024-37890',
+    severity: 'high',
+    affectedAtOrAbove: '8.0.0',
+    affectedBelow: '8.17.1',
+    fixed: '8.17.1',
+    summary: 'DoS crash in ws WebSocket server when receiving requests with excessive HTTP headers.',
+  },
+  {
+    ecosystem: 'npm',
+    packageName: 'tar',
+    osvId: 'GHSA-f5x3-32g6-xq36',
+    cve: 'CVE-2024-28863',
+    severity: 'medium',
+    affectedBelow: '6.2.1',
+    fixed: '6.2.1',
+    summary: 'Unbounded folder nesting in node-tar can exhaust file descriptors and memory.',
+  },
+  {
+    ecosystem: 'npm',
+    packageName: 'handlebars',
+    osvId: 'GHSA-f2jv-r9rf-7988',
+    cve: 'CVE-2021-23369',
+    severity: 'high',
+    affectedBelow: '4.7.7',
+    fixed: '4.7.7',
+    summary: 'Remote code execution in Handlebars when compiling untrusted templates with strict mode disabled.',
+  },
+  {
+    ecosystem: 'npm',
+    packageName: 'follow-redirects',
+    osvId: 'GHSA-jchw-25xp-jwwc',
+    cve: 'CVE-2024-28849',
+    severity: 'medium',
+    affectedBelow: '1.15.6',
+    fixed: '1.15.6',
+    summary: 'Proxy-Authorization header leaked across cross-host redirects in follow-redirects.',
+  },
+  {
+    ecosystem: 'npm',
+    packageName: 'braces',
+    osvId: 'GHSA-grv7-fg5c-xmjg',
+    cve: 'CVE-2024-4068',
+    severity: 'medium',
+    affectedBelow: '3.0.3',
+    fixed: '3.0.3',
+    summary: 'Uncontrolled resource consumption in braces expansion on deeply nested patterns.',
+  },
+  {
+    ecosystem: 'npm',
+    packageName: 'micromatch',
+    osvId: 'GHSA-952p-6rrq-rcjv',
+    cve: 'CVE-2024-4067',
+    severity: 'medium',
+    affectedBelow: '4.0.8',
+    fixed: '4.0.8',
+    summary: 'ReDoS in micromatch.braces() pattern matching on crafted bracket inputs.',
+  },
+  {
+    ecosystem: 'npm',
+    packageName: 'qs',
+    osvId: 'GHSA-hrpp-h998-j3pp',
+    cve: 'CVE-2022-24999',
+    severity: 'high',
+    affectedAtOrAbove: '6.0.0',
+    affectedBelow: '6.10.3',
+    fixed: '6.10.3',
+    summary: 'Prototype pollution in qs via crafted __proto__ query string keys.',
+  },
+  {
+    ecosystem: 'npm',
+    packageName: 'ejs',
+    osvId: 'GHSA-phwq-j96m-2c2q',
+    cve: 'CVE-2022-29078',
+    severity: 'high',
+    affectedBelow: '3.1.7',
+    fixed: '3.1.7',
+    summary: 'Server-side template injection in ejs via outputFunctionName option.',
+  },
+  {
+    ecosystem: 'npm',
+    packageName: 'protobufjs',
+    osvId: 'GHSA-h755-8qp9-cq85',
+    cve: 'CVE-2023-36665',
+    severity: 'high',
+    affectedAtOrAbove: '7.0.0',
+    affectedBelow: '7.2.4',
+    fixed: '7.2.4',
+    summary: 'Prototype pollution in protobufjs via untrusted .proto files or util.setProperty.',
+  },
+  {
+    ecosystem: 'npm',
+    packageName: 'dompurify',
+    osvId: 'GHSA-mmhx-hmjr-r674',
+    cve: 'CVE-2024-45801',
+    severity: 'medium',
+    affectedAtOrAbove: '3.0.0',
+    affectedBelow: '3.1.3',
+    fixed: '3.1.3',
+    summary: 'DOMPurify nesting-based mXSS bypass under certain HTML parsing conditions.',
+  },
+  {
+    ecosystem: 'npm',
+    packageName: 'xml2js',
+    osvId: 'GHSA-776f-qx25-q3cc',
+    cve: 'CVE-2023-0842',
+    severity: 'medium',
+    affectedBelow: '0.5.0',
+    fixed: '0.5.0',
+    summary: 'Prototype pollution in xml2js when parsing crafted __proto__ XML tags.',
+  },
+
+  // --- PyPI ---
+  {
+    ecosystem: 'PyPI',
+    packageName: 'urllib3',
+    osvId: 'PYSEC-2023-212',
+    cve: 'CVE-2023-45803',
+    severity: 'medium',
+    affectedBelow: '2.0.7',
+    fixed: '2.0.7',
+    summary: 'Request body and headers not stripped on cross-origin HTTP 303/302/301 redirects in urllib3.',
+  },
+  {
+    ecosystem: 'PyPI',
+    packageName: 'requests',
+    osvId: 'PYSEC-2023-74',
+    cve: 'CVE-2023-32681',
+    severity: 'medium',
+    affectedAtOrAbove: '2.3.0',
+    affectedBelow: '2.31.0',
+    fixed: '2.31.0',
+    summary: 'Unintended leak of Proxy-Authorization header to destination servers on redirects.',
+  },
+  {
+    ecosystem: 'PyPI',
+    packageName: 'cryptography',
+    osvId: 'GHSA-9v9h-cgj8-h64p',
+    cve: 'CVE-2024-26130',
+    severity: 'high',
+    affectedAtOrAbove: '38.0.0',
+    affectedBelow: '42.0.4',
+    fixed: '42.0.4',
+    summary: 'NULL pointer dereference in PKCS#12 serialization crashes Python processes.',
+  },
+  {
+    ecosystem: 'PyPI',
+    packageName: 'pillow',
+    osvId: 'GHSA-44wm-f244-xhp3',
+    cve: 'CVE-2024-28219',
+    severity: 'high',
+    affectedBelow: '10.3.0',
+    fixed: '10.3.0',
+    summary: 'Buffer overflow in Pillow _imagingcms.c when handling crafted ICC profiles.',
+  },
+  {
+    ecosystem: 'PyPI',
+    packageName: 'jinja2',
+    osvId: 'GHSA-h75v-3vvj-5mfj',
+    cve: 'CVE-2024-34064',
+    severity: 'medium',
+    affectedBelow: '3.1.4',
+    fixed: '3.1.4',
+    summary: 'HTML attribute injection via xmlattr filter in Jinja2 templates.',
+  },
+  {
+    ecosystem: 'PyPI',
+    packageName: 'django',
+    osvId: 'GHSA-2gwj-7jma-h26j',
+    cve: 'CVE-2024-42005',
+    severity: 'high',
+    affectedAtOrAbove: '4.2.0',
+    affectedBelow: '4.2.15',
+    fixed: '4.2.15',
+    summary: 'SQL injection in Django QuerySet.values() and values_list() with crafted JSON field keys.',
+  },
+  {
+    ecosystem: 'PyPI',
+    packageName: 'werkzeug',
+    osvId: 'GHSA-2g68-c3qc-8985',
+    cve: 'CVE-2024-34069',
+    severity: 'high',
+    affectedBelow: '3.0.3',
+    fixed: '3.0.3',
+    summary: 'Remote code execution in Werkzeug debugger when attacker crafts cross-origin requests.',
+  },
+  {
+    ecosystem: 'PyPI',
+    packageName: 'pyyaml',
+    osvId: 'PYSEC-2020-96',
+    cve: 'CVE-2020-14343',
+    severity: 'high',
+    affectedBelow: '5.4',
+    fixed: '5.4',
+    summary: 'Arbitrary code execution in PyYAML full_load on untrusted YAML input.',
+  },
+  {
+    ecosystem: 'PyPI',
+    packageName: 'aiohttp',
+    osvId: 'GHSA-5h86-8mv2-jq9f',
+    cve: 'CVE-2024-23334',
+    severity: 'high',
+    affectedBelow: '3.9.2',
+    fixed: '3.9.2',
+    summary: 'Directory traversal in aiohttp static file serving with follow_symlinks enabled.',
+  },
+  {
+    ecosystem: 'PyPI',
+    packageName: 'starlette',
+    osvId: 'GHSA-f96h-pmfr-66vw',
+    cve: 'CVE-2024-47874',
+    severity: 'high',
+    affectedBelow: '0.40.0',
+    fixed: '0.40.0',
+    summary: 'DoS via unbounded memory allocation in Starlette MultipartParser.',
+  },
+
+  // --- crates.io ---
+  {
+    ecosystem: 'crates.io',
+    packageName: 'h2',
+    osvId: 'RUSTSEC-2024-0003',
+    cve: 'CVE-2024-26146',
+    severity: 'high',
+    affectedBelow: '0.3.24',
+    fixed: '0.3.24',
+    summary: 'Resource exhaustion DoS in Rust h2 HTTP/2 crate via CONTINUATION flood.',
+  },
+  {
+    ecosystem: 'crates.io',
+    packageName: 'rustls',
+    osvId: 'RUSTSEC-2024-0336',
+    cve: 'CVE-2024-32650',
+    severity: 'high',
+    affectedAtOrAbove: '0.22.0',
+    affectedBelow: '0.22.4',
+    fixed: '0.22.4',
+    summary: 'Infinite loop DoS in rustls when handling malformed TLS close_notify messages.',
+  },
+  {
+    ecosystem: 'crates.io',
+    packageName: 'mio',
+    osvId: 'RUSTSEC-2024-0019',
+    cve: 'CVE-2024-27308',
+    severity: 'high',
+    affectedAtOrAbove: '0.8.0',
+    affectedBelow: '0.8.11',
+    fixed: '0.8.11',
+    summary: 'Invalid memory access on Windows named pipes in mio event loop.',
+  },
+  {
+    ecosystem: 'crates.io',
+    packageName: 'openssl',
+    osvId: 'RUSTSEC-2023-0044',
+    cve: 'CVE-2023-3817',
+    severity: 'medium',
+    affectedBelow: '0.10.55',
+    fixed: '0.10.55',
+    summary: 'Excessive time spent checking DH keys in Rust openssl bindings.',
+  },
+  {
+    ecosystem: 'crates.io',
+    packageName: 'time',
+    osvId: 'RUSTSEC-2020-0071',
+    cve: 'CVE-2020-26235',
+    severity: 'medium',
+    affectedBelow: '0.2.23',
+    fixed: '0.2.23',
+    summary: 'Potential segfault in localtime_r / getenv interaction on Unix targets in time crate.',
+  },
+  {
+    ecosystem: 'crates.io',
+    packageName: 'regex',
+    osvId: 'RUSTSEC-2022-0013',
+    cve: 'CVE-2022-24713',
+    severity: 'high',
+    affectedBelow: '1.5.5',
+    fixed: '1.5.5',
+    summary: 'Denial of service via crafted empty sub-expressions bypassing regex size limits.',
+  },
+];
+
+function inferEcosystem(format?: string): OfflineAdvisoryEntry['ecosystem'] | null {
+  switch (format) {
+    case 'package-lock':
+    case 'package-json':
+    case 'yarn-lock':
+    case 'pnpm-lock':
+      return 'npm';
+    case 'requirements-txt':
+      return 'PyPI';
+    case 'cargo-lock':
+      return 'crates.io';
+    default:
+      return null;
+  }
+}
+
+function parseSemverTuple(rawVersion: string): [number, number, number] | null {
+  const cleaned = String(rawVersion ?? '')
+    .trim()
+    .replace(/^[~^=v<>!]+/g, '')
+    .split(/[\s,+]/)[0];
+  const match = cleaned.match(/^(\d+)(?:\.(\d+))?(?:\.(\d+))?/);
+  if (!match) return null;
+  return [
+    Number.parseInt(match[1], 10),
+    Number.parseInt(match[2] ?? '0', 10),
+    Number.parseInt(match[3] ?? '0', 10),
+  ];
+}
+
+function compareSemver(a: [number, number, number], b: [number, number, number]): number {
+  if (a[0] !== b[0]) return a[0] - b[0];
+  if (a[1] !== b[1]) return a[1] - b[1];
+  return a[2] - b[2];
+}
+
+function isVersionAffected(
+  version: string,
+  affectedBelow: string,
+  affectedAtOrAbove?: string
+): boolean {
+  const cur = parseSemverTuple(version);
+  const upper = parseSemverTuple(affectedBelow);
+  if (!cur || !upper) return false;
+  if (compareSemver(cur, upper) >= 0) return false;
+  if (affectedAtOrAbove) {
+    const lower = parseSemverTuple(affectedAtOrAbove);
+    if (lower && compareSemver(cur, lower) < 0) return false;
+  }
+  return true;
+}
+
+const SEVERITY_RANK: Record<OfflineAdvisorySeverity, number> = {
+  high: 0,
+  medium: 1,
+  low: 2,
+};
+
+/**
+ * Matches a package name + version against Meridian's offline OSV.dev advisory index.
+ * Returns the highest-severity matching advisory (if any), or null.
+ */
+export function lookupOfflineAdvisory(
+  packageName: string,
+  version: string,
+  format?: string
+): OfflineAdvisoryHit | null {
+  const normalizedName = String(packageName ?? '').trim().toLowerCase();
+  const normalizedVersion = String(version ?? '').trim();
+  if (!normalizedName || !normalizedVersion) return null;
+
+  const altName = normalizedName.replace(/_/g, '-');
+  const expectedEco = inferEcosystem(format);
+
+  let best: OfflineAdvisoryEntry | null = null;
+  for (const entry of OFFLINE_OSV_ADVISORIES) {
+    if (expectedEco && entry.ecosystem !== expectedEco) continue;
+    const entryName = entry.packageName.toLowerCase();
+    if (entryName !== normalizedName && entryName !== altName) continue;
+    if (!isVersionAffected(normalizedVersion, entry.affectedBelow, entry.affectedAtOrAbove)) {
+      continue;
+    }
+    if (!best || SEVERITY_RANK[entry.severity] < SEVERITY_RANK[best.severity]) {
+      best = entry;
+    }
+  }
+
+  if (!best) return null;
+  return {
+    osvId: best.osvId,
+    cve: best.cve,
+    severity: best.severity,
+    fixed: best.fixed,
+    summary: best.summary,
+  };
+}

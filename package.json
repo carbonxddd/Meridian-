@@ -1,0 +1,47 @@
+{
+  "name": "meridian-relate-xray",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "start": "tsx server.ts",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit",
+    "test": "tsx --test src/engine/*.test.ts",
+    "mcp": "tsx mcp/meridian-mcp.ts",
+    "cli": "tsx cli/meridian-cli.ts",
+    "build:store": "tsx scripts/build-relate-stores.ts",
+    "benchmark": "tsx benchmarks/run-benchmark.ts",
+    "bench:scale": "tsx benchmarks/run-scale-benchmark.ts",
+    "bench:endurance": "tsx benchmarks/run-endurance.ts",
+    "verify:judge": "tsx scripts/verify-judge.ts"
+  },
+  "dependencies": {
+    "@fontsource/bricolage-grotesque": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "@relate/relate": "^1.6.0",
+    "@relate/relate-wasm": "^1.6.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "@types/express": "^4.17.21"
+  }
+}

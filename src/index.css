@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Exact Espresso-Sand Palette (#291C0E · #6E473B · #A78D78 · #BEB5A9 · #E1D4C2 · #F4E6D2) */
+  --color-espresso: #291C0E;
+  --color-espresso-deep: #160E07;
+  --color-terracotta: #6E473B;
+  --color-taupe: #A78D78;
+  --color-stone: #BEB5A9;
+  --color-linen: #E1D4C2;
+  --color-champagne: #F4E6D2;
+  --color-ivory: #FBF6EE;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3-Shade Warm Atmospheric Page Backdrop (#F4E6D2 -> #E1D4C2 -> #D7C6B1) */
+.meridian-canvas-bg {
+  background-color: #F4E6D2;
+  background-image: linear-gradient(180deg, #E5D7C5 0%, #F4E6D2 24%, #EDE0CE 68%, #DFCEB9 100%);
+}
+
+.dark .meridian-canvas-bg {
+  background-color: #160E07;
+  background-image: linear-gradient(180deg, #291C0E 0%, #180F07 34%, #21150B 100%);
+}
+
+@keyframes meridian-beam-flow {
+  from {
+    stroke-dashoffset: 156;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.meridian-beam-pulse {
+  animation: meridian-beam-flow 2.4s linear infinite;
+}
+
+/* Elevated Surface tinted in Espresso shadow */
+.studio-surface {
+  box-shadow:
+    0 1px 2px rgba(41, 28, 14, 0.06),
+    0 12px 30px -16px rgba(41, 28, 14, 0.14);
+}
+
+.dark .studio-surface {
+  box-shadow:
+    0 1px 0 rgba(225, 212, 194, 0.08) inset,
+    0 16px 36px -18px rgba(8, 4, 1, 0.8);
+}
+
+/* Signature 3-Shade Mixed Gradient 1: Caramel Taupe (#A78D78) -> Terracotta (#6E473B) -> Espresso (#291C0E) */
+.meridian-gradient-primary {
+  background: linear-gradient(125deg, #A78D78 0%, #6E473B 42%, #3D2619 74%, #291C0E 100%);
+}
+
+/* Signature 3-Shade Mixed Gradient 2: Luminous Caramel/Terracotta edges sweeping through Deep Espresso Void */
+.meridian-gradient-obsidian {
+  background:
+    radial-gradient(ellipse 68% 88% at 0% 8%, rgba(167, 141, 120, 0.72) 0%, rgba(110, 71, 59, 0.42) 34%, rgba(41, 28, 14, 0) 68%),
+    radial-gradient(ellipse 62% 86% at 100% 58%, rgba(167, 141, 120, 0.66) 0%, rgba(110, 71, 59, 0.36) 36%, rgba(20, 12, 6, 0) 70%),
+    linear-gradient(135deg, #3A2519 0%, #140C06 50%, #291C0E 100%);
+}
+
+/* Hero Monumental 3-Shade Blended Stage (#A78D78 + #6E473B + #291C0E) */
+.meridian-hero-stage {
+  background:
+    radial-gradient(62% 96% at 0% 0%, rgba(167, 141, 120, 0.5) 0%, rgba(110, 71, 59, 0.3) 36%, rgba(41, 28, 14, 0) 70%),
+    radial-gradient(56% 90% at 100% 68%, rgba(167, 141, 120, 0.42) 0%, rgba(110, 71, 59, 0.28) 38%, rgba(41, 28, 14, 0) 72%),
+    linear-gradient(135deg, #291C0E 0%, #4A2E23 46%, #1A1008 100%);
+}
+
+/* Subtle 2-Shade Espresso-Terracotta Header & Footer Bar */
+.meridian-bar-dark {
+  background: linear-gradient(90deg, #291C0E 0%, #3E271C 52%, #291C0E 100%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

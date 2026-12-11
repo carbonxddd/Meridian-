@@ -1,0 +1,103 @@
+{
+  "name": "northstar-storefront",
+  "version": "2.4.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "northstar-storefront",
+      "version": "2.4.0",
+      "license": "MIT",
+      "dependencies": {
+        "checkout-kit": "^3.2.1",
+        "analytics-sdk": "^1.8.3",
+        "media-preview": "^1.4.0",
+        "cart-rules": "^2.0.0",
+        "shared-crypto": "^4.0.2",
+        "lodash": "^4.17.21"
+      }
+    },
+    "node_modules/checkout-kit": {
+      "version": "3.2.1",
+      "license": "MIT",
+      "dependencies": {
+        "invoice-builder": "^2.1.4",
+        "shared-crypto": "^4.0.2"
+      }
+    },
+    "node_modules/invoice-builder": {
+      "version": "2.1.4",
+      "license": "Apache-2.0",
+      "dependencies": {
+        "document-layout": "^1.3.2",
+        "shared-crypto": "^4.0.2"
+      }
+    },
+    "node_modules/document-layout": {
+      "version": "1.3.2",
+      "license": "ISC",
+      "dependencies": {
+        "legacy-pdf-core": "^0.9.4"
+      }
+    },
+    "node_modules/legacy-pdf-core": {
+      "version": "0.9.4",
+      "license": "GPL-3.0-only"
+    },
+    "node_modules/analytics-sdk": {
+      "version": "1.8.3",
+      "license": "MIT",
+      "dependencies": {
+        "lodash": "^3.10.1",
+        "shared-crypto": "^4.0.2"
+      }
+    },
+    "node_modules/analytics-sdk/node_modules/lodash": {
+      "version": "3.10.1",
+      "license": "MIT"
+    },
+    "node_modules/lodash": {
+      "version": "4.17.21",
+      "license": "MIT"
+    },
+    "node_modules/media-preview": {
+      "version": "1.4.0",
+      "license": "BSD-3-Clause",
+      "dependencies": {
+        "codec-wrapper": "^2.5.1"
+      }
+    },
+    "node_modules/codec-wrapper": {
+      "version": "2.5.1",
+      "license": "LGPL-3.0-or-later"
+    },
+    "node_modules/cart-rules": {
+      "version": "2.0.0",
+      "license": "MIT",
+      "dependencies": {
+        "promo-engine": "^1.1.0",
+        "shared-crypto": "^4.0.2"
+      }
+    },
+    "node_modules/promo-engine": {
+      "version": "1.1.0",
+      "license": "MIT",
+      "dependencies": {
+        "tax-helper": "^1.0.4",
+        "shared-crypto": "^4.0.2"
+      }
+    },
+    "node_modules/tax-helper": {
+      "version": "1.0.4",
+      "license": "MIT",
+      "dependencies": {
+        "cart-rules": "^2.0.0",
+        "shared-crypto": "^4.0.2"
+      }
+    },
+    "node_modules/shared-crypto": {
+      "version": "4.0.2",
+      "license": "MIT"
+    }
+  }
+}
